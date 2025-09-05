@@ -216,7 +216,8 @@ public class Reader {
 
         boolean hasPathAnnotation = (ReflectionUtils.getAnnotation(cls, javax.ws.rs.Path.class) != null);
         boolean hasApiAnnotation = (api != null);
-        boolean isApiHidden = hasApiAnnotation && api.hidden();
+//        boolean isApiHidden = hasApiAnnotation && api.hidden();
+        boolean isApiHidden = false;
 
         // class readable only if annotated with ((@Path and @Api) or isSubresource ) - and @Api not hidden
         boolean classReadable = ((hasPathAnnotation && hasApiAnnotation) || isSubresource) && !isApiHidden;
@@ -803,9 +804,9 @@ public class Reader {
         JsonView jsonViewAnnotation = ReflectionUtils.getAnnotation(method, JsonView.class);
 
         if (apiOperation != null) {
-            if (apiOperation.hidden()) {
-                return null;
-            }
+//            if (apiOperation.hidden()) {
+//                return null;
+//            }
             if (apiOperation.ignoreJsonView()) {
                 jsonViewAnnotation = null;
             }

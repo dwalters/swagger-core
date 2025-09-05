@@ -161,7 +161,8 @@ public class ServletReaderExtension implements ReaderExtension {
     @Override
     public boolean isReadable(ReaderContext context) {
         final Api apiAnnotation = context.getCls().getAnnotation(Api.class);
-        return apiAnnotation != null && (context.isReadHidden() || !apiAnnotation.hidden());
+//        return apiAnnotation != null && (context.isReadHidden() || !apiAnnotation.hidden());
+        return apiAnnotation != null;
     }
 
     @Override

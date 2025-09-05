@@ -27,10 +27,10 @@ public class SwaggerAnnotationIntrospector extends AnnotationIntrospector {
 	@Override
 	public boolean hasIgnoreMarker(AnnotatedMember m) {
 		ApiModelProperty ann = m.getAnnotation(ApiModelProperty.class);
-		if (ann != null && ann.hidden()) {
-			isThereAHiddenField = true;
-			return true;
-		}
+//		if (ann != null && ann.hidden()) {
+//			isThereAHiddenField = true;
+//			return true;
+//		}
 		// Add a Ignore Marker when there's a Constructor with JsonCreator and also if there's any Hidden Field
 		JsonCreator constructor = m.getAnnotation(JsonCreator.class);
 		if (constructor != null && isThereAHiddenField) {
